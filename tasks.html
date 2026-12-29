@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>משימות הרכזות 2027</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0F2A3D);--ink:light-dark(#13283A,#F5F7F9);--mut:light-dark(#4F6476,#B4C8D5);--line:light-dark(#CBD8E1,#335269);--card:light-dark(#F1F5F8,#173B54);--link:light-dark(#1769AA,#6FD9F1);--c:#2CC6E8;--on:#0F2A3D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-family:Rubik,Arial,sans-serif;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:0}
+a{color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.band{padding:28px max(4vw,16px)}.in{max-width:1240px;margin:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--c);color:var(--on)}header :focus-visible{outline-color:var(--on)}
+#who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:26px}
+#who button{background:none;border:2px solid var(--on);font-weight:700;padding:0 6px}
+#who [aria-pressed=true]{background:var(--on);color:var(--c)}
+.top{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:end}
+h1{font-size:clamp(36px,7vw,52px);font-weight:800}
+#role{font-size:18px;margin-top:10px;max-width:50ch}
+#num{font:800 32px/1.1 Rubik,Arial,sans-serif}
+.bar{height:14px;border:2px solid var(--on);margin-top:10px}#fill{height:100%;background:var(--on);transition:width .3s}
+#next{margin-top:22px;border-top:2px solid var(--on);padding-top:12px;font-weight:500}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band"><div class="in">
+<div id="who" role="group" aria-label="בחירת רכזת"></div>
+<div class="top"><div><h1 id="name"></h1><p id="role"></p></div>
+<div><p id="num"></p><div class="bar"><div id="fill"></div></div></div></div>
+<p id="next" aria-live="polite"></p>
+</div></header>
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tools button{background:none;border:1px solid var(--line);padding:0 16px}
+.tools [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#copy{margin-inline-start:auto;background:var(--c);color:var(--on);border-color:var(--c);font-weight:700}
+#box{width:100%;height:220px;font:inherit;padding:12px;margin-bottom:20px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
+@media(max-width:1000px){#board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#board{grid-template-columns:minmax(0,1fr)}#copy{margin:0;width:100%}}
+#board h2{font-size:24px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:4px solid var(--c);padding-bottom:8px;margin-bottom:10px}
+#board h2 span{font:500 15px Heebo,Arial,sans-serif;color:var(--mut)}
+.t{background:var(--card);padding:12px;margin-bottom:10px}
+.t label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;cursor:pointer;min-height:44px}
+.t input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--link)}
+.t time{display:block;font-size:15px;color:var(--mut);font-weight:500}
+.t b{display:block;line-height:1.35}.t small{display:block;font-size:15px;color:var(--mut);line-height:1.4;margin-top:4px}
+.done b{text-decoration:line-through;font-weight:500}.done{opacity:.75}
+.own{outline:2px solid var(--c);outline-offset:-2px}
+.act{display:flex;flex-wrap:wrap;gap:0 16px;padding-inline-start:36px;align-items:center}
+.act a,.act button{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.act button{background:none;border:0;padding:0;color:var(--link);text-decoration:underline}
+.act [aria-pressed=true]{background:var(--c);color:var(--on);padding:0 10px;min-height:32px;margin:6px 0;text-decoration:none;font-weight:700}
+.none{color:var(--mut)}
+</style>
+<main class="band"><div class="in">
+<div class="tools"><button id="f-all">הכול</button><button id="f-open">רק מה שפתוח</button><button id="f-own">רק באחריותי</button><button id="copy">העתקת סיכום לפ״ע</button></div>
+<textarea id="box" aria-label="סיכום לפ״ע" readonly hidden></textarea>
+<div id="board"></div>
+</div></main>
+<style>
+.foot{border-top:1px solid var(--line)}.two{display:grid;grid-template-columns:3fr 2fr;gap:36px}
+.two h2{font-size:24px;margin-bottom:12px}.two ul{padding-inline-start:20px}.two li{margin-bottom:8px}
+#note{color:var(--mut);font-size:15px;margin-top:24px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band foot"><div class="in"><div class="two">
+<div><h2>לאורך כל התקופה</h2><ul id="ong"></ul></div>
+<div><h2>למי פונים</h2><ul id="con"></ul></div></div>
+<p id="note">כשכתוב ״סביב״, המועד הקובע הוא הזימון ביומן. מסגרת צבעונית מסמנת משימה באחריותך האישית. הסימונים נשמרים רק בדפדפן ובמכשיר שבהם סימנת, ואף אחת אחרת לא רואה אותם.</p>
+</div></section>
+<script>
+{
+const $=i=>document.getElementById(i);
+const F='https://forms.cloud.microsoft/r/';
+// id, חודש, תאריך למיון, תווית, כותרת, פירוט, {own, link, cal:[התחלה,סיום]}
+const met=['met',2,'2027-02-16','שלישי 16.2','מפגש צוות עם מטרוטק','כל הצוות',{cal:['2027-02-16']}];
+const conf=['conf',2,'2027-02-28','במהלך פברואר','התחלת עבודה על כנס הפתיחה של כ״ו','כולן, לפי קובץ ניהול הכנס'];
+const forum=['forum',2,'2027-02-28','במהלך פברואר','קביעת ישיבה על פורום לא מועסקים','עם ליאן והצוות'];
+const froz=['froz',1,'2027-01-31','תקופת המבחנים','הודעה למוקפאים לבירור סטטוס','במיוחד למי שהוקפא בגלל ציונים'];
+const miss=['miss',3,'2027-03-15','סביב 15.3','פנייה אישית למי שחסרים לו ציונים או התנדבות','לפי הרשימה והדד ליין שאוריה מעבירה'];
+const res=['res',3,'2027-03-25','סביב 25.3','הפצת המחקר המלווה במוסדות שלך','יעד: 95% מילוי, כולל תזכורות'];
+const con=['con',4,'2027-04-20','אפריל, לפני 21.4','מפגשי חיבורים עם מטרוטק','אחרי ישיבת הפקת הלקחים המשותפת. פיצות: מול מורן כהן, לפי התקציב שמיטל תיתן. ערב פסח ב-21.4'];
+const talk=(d,l,x)=>['talk',1,d,l,'שיחות אישיות עם כל סטודנט בשנה א׳ (כ״ה)',x+' מתחילים ממי שהמצב שלו הכי דחוף'];
+const P={
+moran:{n:'מורן',c:'#2CC6E8',o:'#0F2A3D',r:'הכשרת הצוות לקראת המיון למחזור כ״ו. ההרשמה נפתחת סביב מאי, אז ההכשרה מסתיימת לפניה.',t:[
+ talk('2027-01-28','מ-28.1','סוף סמסטר א׳: הטכניון 28.1, בראודה 31.1.'),froz,
+ ['kerem',1,'2027-01-31','תקופת המבחנים','הכרם: הכנת מפגש החשיפה בדליית אל-כרמל','המפגש עצמו ברבעון 2, מועד לקביעה'],
+ ['chg',2,'2027-02-15','פברואר','לזהות הזדמנויות לשינוי בתהליכי המיון','בשיתוף לטם, על בסיס שנה שעברה',{own:1}],
+ ['build',2,'2027-02-27','פברואר','בניית הכשרת המיון','קריטריונים, מסמכים, מבנה הראיון ותיעוד במערכת',{own:1}],met,conf,forum,
+ miss,['s1',3,'2027-03-16','שלישי 16.3','פתיחת סמסטר ב׳ בבראודה','ליווי שנים א׳ וב׳'],['s2',3,'2027-03-24','רביעי 24.3','פתיחת סמסטר ב׳ בטכניון','ליווי שנים א׳ וב׳'],
+ ['train',3,'2027-03-31','מרץ','העברת ההכשרה לצוות','כולל תרגול על טפסים וראיון לדוגמה',{own:1}],res,con,
+ ['guide',4,'2027-04-30','אפריל','סגירת שאלות פתוחות ועדכון מדריך המיון','לפני פתיחת ההרשמה',{own:1}]]},
+uria:{n:'אוריה',c:'#B8F03C',o:'#0F2A3D',r:'בדיקות הציונים וההתנדבות לקראת פעימת אפריל. ההוראות המדויקות בזימון של מרץ ביומן.',t:[
+ talk('2027-01-12','מ-12.1','סוף סמסטר א׳: עזריאלי 12.1, העברית ובן גוריון 15.1.'),froz,
+ ['prep',1,'2027-01-31','תקופת המבחנים','מכינת בן גוריון: מפגש חשיפה ל-17 הלוחמים','יעד של רבעון 1, מועד לקביעה'],met,
+ ['s1',2,'2027-02-28','ראשון 28.2','פתיחת סמסטר ב׳ בעזריאלי ובבן גוריון','ליווי שנים א׳ וב׳'],conf,forum,
+ ['s2',3,'2027-03-07','ראשון 7.3','פתיחת סמסטר ב׳ בעברית','ליווי שנים א׳ וב׳'],
+ ['stat',3,'2027-03-08','סביב 8.3','פגישת סטטוס עם מיטל','לקראת הבדיקה',{own:1}],
+ ['out',3,'2027-03-15','סביב 15.3','הוצאת פלט','מקבלת מדנה ומעבירה לכל רכזת מי חסר אצלה',{own:1}],
+ ['dead',3,'2027-03-15','סביב 15.3','דד ליין לסטודנטים','תאריך אחד לכולם. מעיין מפרסמת תזכורת בקהילה',{own:1}],
+ ['check',3,'2027-03-24','לפי הזימון','בדיקה עם מיטל ולטם','30 שעות התנדבות. מועסקים בתחום פטורים מהתנדבות אבל מעלים ציונים. יום מילואים = שעתיים',{own:1}],res,
+ ['pay',4,'2027-04-10','סביב 10.4','פעימת אפריל','ההקפאה באחריות מיטל. את מעדכנת את הרכזות מי מוקפא ולמה',{own:1}],con]},
+maayan:{n:'מעיין',c:'#F062D9',o:'#0F2A3D',r:'החוץ אקדמי, עם תזכורת לפני כל סדנה ומשוב אחריה, וקהילת הווטסאפ.',t:[
+ ['w5',1,'2027-01-04','שני 4.1, 18:00–20:00','הכנה לתקופת מבחנים','חן הררי, מחזור כ״ה. תזכורת לפני, משוב אחרי',{own:1,link:F+'sh4bKiDu41',cal:['2027-01-04T18:00:00','2027-01-04T20:00:00']}],
+ ['w6',1,'2027-01-06','רביעי 6.1, 18:00–20:00','סדנת סטוריטלינג','אתי אביטל, מחזורים כ״ב וכ״ג. תזכורת לפני, משוב אחרי',{own:1,link:F+'KTjvTV0tmY',cal:['2027-01-06T18:00:00','2027-01-06T20:00:00']}],
+ talk('2027-01-08','מ-8.1','סוף סמסטר א׳: אריאל 8.1, בר אילן ו-HIT 17.1, תל אביב 18.1.'),
+ ['tu',1,'2027-01-22','שישי 22.1','ברכה לט״ו בשבט','החג בשבת 23.1, אז שולחים ביום שישי',{own:1,cal:['2027-01-22']}],
+ ['v1',1,'2027-01-25','שני 25.1','תזכורת: דיווח ההתנדבות נפתח','בקהילת הווטסאפ',{own:1,cal:['2027-01-25']}],froz,
+ ['ariel',1,'2027-01-31','תקופת המבחנים','אריאל כמוסד מיקוד','מיפוי מי לא עובד ומה מעכב, יחד עם ליאן'],met,
+ ['s1',2,'2027-02-21','ראשון 21.2','פתיחת סמסטר ב׳ ב-HIT','ליווי שנים א׳ וב׳'],
+ ['v2',2,'2027-02-25','חמישי 25.2','תזכורת: דיווח ההתנדבות נפתח','בקהילת הווטסאפ',{own:1,cal:['2027-02-25']}],conf,forum,
+ ['s2',3,'2027-03-01','שני 1.3','פתיחת סמסטר ב׳ באריאל ובבר אילן','ליווי שנים א׳ וב׳'],
+ ['s3',3,'2027-03-09','שלישי 9.3','פתיחת סמסטר ב׳ בתל אביב','ליווי שנים א׳ וב׳'],
+ ['eid',3,'2027-03-10','סביב 10.3','ברכה לעיד אל-פיטר','התאריך משוער, לוודא סמוך למועד',{own:1}],
+ ['dl',3,'2027-03-15','סביב 15.3','תזכורת ציונים והתנדבות בקהילה','בתאריך שאוריה קובעת',{own:1}],miss,
+ ['pur',3,'2027-03-23','שלישי 23.3','ברכה לפורים','בקהילת הווטסאפ',{own:1,cal:['2027-03-23']}],
+ ['v3',3,'2027-03-25','חמישי 25.3','תזכורת: דיווח ההתנדבות נפתח','בקהילת הווטסאפ',{own:1,cal:['2027-03-25']}],res,
+ ['w12',4,'2027-04-08','חמישי 8.4, 18:30–20:00','עבודה נכונה עם בינה מלאכותית','חן הררי, מחזור כ״ה. תזכורת לפני, משוב אחרי',{own:1,link:F+'Vq4PRrjaad',cal:['2027-04-08T18:30:00','2027-04-08T20:00:00']}],
+ ['w7',4,'2027-04-15','חמישי 15.4, 20:30–21:30','הכנה לעולם העבודה, סבב ב׳','ליאן, מחזור כ״ד. תזכורת לפני, משוב אחרי',{own:1,link:F+'c1smFzwBMx',cal:['2027-04-15T20:30:00','2027-04-15T21:30:00']}],con,
+ ['pes',4,'2027-04-21','רביעי 21.4','ברכה לפסח','ערב החג',{own:1,cal:['2027-04-21']}],
+ ['v4',4,'2027-04-25','ראשון 25.4','תזכורת: דיווח ההתנדבות נפתח','חול המועד פסח',{own:1,cal:['2027-04-25']}]]},
+lian:{n:'ליאן',c:'#1769AA',o:'#FFFFFF',r:'תחום הקריירה, הליווי האישי של שנה ג׳ והובלת יום לא מועסקים.',t:[
+ ['y3',1,'2027-01-31','תקופת המבחנים','פנייה יזומה לשנה ג׳ (כ״ג)','למי שמתקשה למצוא עבודה',{own:1}],
+ ['team',1,'2027-01-31','תקופת המבחנים','צוות אייג׳נטים: גיוס 4–5 סטודנטים','',{own:1}],
+ ['ai',1,'2027-01-31','תקופת המבחנים','שילוב כלי AI לחיפוש עבודה לסטודנטים','',{own:1}],
+ ['ariel',1,'2027-01-31','תקופת המבחנים','אריאל כמוסד מיקוד','מיפוי מי לא עובד ומה מעכב, יחד עם מעיין'],met,
+ ['day',2,'2027-02-28','במהלך פברואר','סגירת יום לא מועסקים','תאריך, מקום ותוכן. היעד: 100 סטודנטים',{own:1}],
+ ['forum',2,'2027-02-28','במהלך פברואר','קביעת ישיבה על פורום לא מועסקים','עם כל הרכזות',{own:1}],conf,
+ ['meet',3,'2027-03-31','מועד לקביעה','מיטאפים: סגירת חברות ותאריכים','מספיק מוקדם כדי שהרכזות יגייסו סטודנטים',{own:1}],
+ ['ask',3,'2027-03-31','לסגור מועד חדש','סדנת ״סליחה על השאלה״ (כ״ה)','נקבעה ל-10.5, ערב יום הזיכרון',{own:1}],
+ ['exp',3,'2027-03-31','לאשר או להזיז','סדנת ״הכה את המומחה״ (כ״ב, כ״ג)','נקבעה ל-4.5, מוצאי יום השואה',{own:1}],
+ ['res',3,'2027-03-25','סביב 25.3','הפצת המחקר המלווה','כולן, לפי הזימון ביומן. יעד: 95% מילוי'],
+ ['w7',4,'2027-04-15','חמישי 15.4, 20:30–21:30','סדנת הכנה לעולם העבודה, סבב ב׳','למחזור כ״ד, בהנחייתך. מעיין שולחת תזכורת ומשוב',{own:1,cal:['2027-04-15T20:30:00','2027-04-15T21:30:00']}]]}};
+const all=[['מכתבים, מפגשי תורמים וראיונות','בקשר עם איילת, מול הסטודנטים שלך'],['ועדות חריגים','מעקב אחרי הזימונים, פתיחת הוועדה במערכת, עדכון הסטודנט ושליחת הטופס. תיווך ללטם במידת הצורך'],['הקפאות','מייל מסודר למיטל ולאיילת, שברור ממנו מי מוקפא ומי חוזר מהקפאה'],['תיעוד','כל שיחה מתועדת במערכת']];
+const reg=[['יום לא מועסקים','גיוס הסטודנטים שלך וחלק בלוגיסטיקה, בהובלת ליאן']];
+const car=[['שיחות קריירה עם שנה ג׳ (כ״ג)','קושי שאינו תעסוקתי: לעדכן את הרכזת האזורית'],['פורום לא מועסקים, שנים ג׳–ד׳','עם הרכזת האזורית: חסמים, יעד אישי והפניה למשרות'],['נתונים בכל ישיבת צוות','מי התחיל לעבוד, איפה וממתי, ומי עדיין מחפש. מעודכן גם במערכת']];
+const people=[['לטם','פ״ע, החלטות וחריגים, lotem@atidim.org.il'],['מיטל','כספים והקפאות'],['דנה','הזמנות רכש, דרישות תשלום וקבלות מספקים'],['איילת','קשרי תורמים'],['מורן כהן','תפעול, כולל פיצות למפגשי החיבורים']];
+const M=['ינואר','פברואר','מרץ','אפריל'];
+let mem={};try{mem=JSON.parse(localStorage.getItem('rk27')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('rk27',JSON.stringify(mem))}catch(e){}};
+let me='moran',flt='all';
+const d=new Date(),today=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const key=t=>me+'.'+t[0],st=t=>mem[key(t)]||{};
+const cal=t=>{const [a,b]=t[6].cal,q=new URLSearchParams({path:'/calendar/action/compose',rru:'addevent',subject:t[4],startdt:a,enddt:b||a,body:t[5]});if(!b)q.set('allday','true');return 'https://outlook.office.com/calendar/0/deeplink/compose?'+q.toString().replace(/\+/g,'%20').replace(/&/g,'&amp;')};
+const li=a=>a.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join('');
+const sorted=()=>P[me].t.slice().sort((a,b)=>a[2]<b[2]?-1:a[2]>b[2]?1:0);
+const card=t=>{const s=st(t),x=t[6]||{},late=!s.d&&t[2]<today;return `<div class="t${s.d?' done':''}${x.own?' own':''}"><label><input type="checkbox" id="c-${t[0]}" data-k="${t[0]}"${s.d?' checked':''}><span><time>${t[3]}${late?' · התאריך עבר':''}</time><b>${t[4]}</b>${t[5]?`<small>${t[5]}</small>`:''}</span></label><div class="act"><button id="p-${t[0]}" data-p="${t[0]}" aria-pressed="${!!s.p}">${s.p?'יעלה בפ״ע':'להעלות בפ״ע'}</button>${x.link?`<a href="${x.link}" target="_blank" rel="noopener">טופס משוב</a>`:''}${x.cal?`<a href="${cal(t)}" target="_blank" rel="noopener">הוספה ליומן</a>`:''}</div></div>`};
+function draw(){
+ const p=P[me],T=sorted(),n=T.filter(t=>st(t).d).length,nx=T.find(t=>!st(t).d&&t[2]>=today)||T.find(t=>!st(t).d);
+ document.documentElement.style.setProperty('--c',p.c);document.documentElement.style.setProperty('--on',p.o);
+ $('who').innerHTML=Object.keys(P).map(k=>`<button id="w-${k}" data-w="${k}" aria-pressed="${k===me}">${P[k].n}</button>`).join('');
+ $('name').textContent=p.n+', ינואר–אפריל';$('role').textContent=p.r;
+ $('num').textContent=`${n} מתוך ${T.length} בוצעו`;$('fill').style.width=100*n/T.length+'%';
+ $('next').textContent=nx?`הבא בתור: ${nx[4]} (${nx[3]})`:'הכול בוצע.';
+ for(const f of['all','open','own'])$('f-'+f).setAttribute('aria-pressed',f===flt);
+ $('board').innerHTML=M.map((m,i)=>{const a=T.filter(t=>t[1]===i+1),v=a.filter(t=>flt==='all'||(flt==='open'?!st(t).d:t[6]&&t[6].own));return `<section><h2>${m}<span>${a.filter(t=>st(t).d).length}/${a.length}</span></h2>${v.map(card).join('')||'<p class="none">אין כאן משימות בסינון הזה.</p>'}</section>`}).join('');
+ $('ong').innerHTML=li(me==='lian'?car.concat(all):all.concat(reg));$('con').innerHTML=li(people);
+}
+const go=()=>{const h=location.hash.slice(1);if(P[h])me=h;$('box').hidden=true;draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.w){if(location.hash==='#'+b.dataset.w)go();else location.hash=b.dataset.w;me=b.dataset.w;$('box').hidden=true;draw();$('w-'+me).focus()}
+ else if(b.dataset.p){const k=me+'.'+b.dataset.p;mem[k]={...mem[k],p:!(mem[k]||{}).p};save();draw();$('p-'+b.dataset.p).focus()}
+ else if(b.id.startsWith('f-')){flt=b.id.slice(2);draw()}
+ else if(b.id==='copy')copy()});
+$('board').addEventListener('change',e=>{const i=e.target.dataset.k;if(!i)return;const k=me+'.'+i;mem[k]={...mem[k],d:e.target.checked};save();draw();const c=$('c-'+i);if(c)c.focus()});
+async function copy(){const T=sorted(),row=t=>`- ${t[4]} (${t[3]})`,sec=(h,a)=>a.length?`\n${h}\n${a.map(row).join('\n')}\n`:'';
+ const txt=`סיכום לפ״ע, ${P[me].n}, ${d.getDate()}.${d.getMonth()+1}\n`+sec('להעלות בפגישה:',T.filter(t=>st(t).p&&!st(t).d))+sec('בוצע:',T.filter(t=>st(t).d))+sec('הבא בתור:',T.filter(t=>!st(t).d&&!st(t).p).slice(0,5));
+ $('box').value=txt;$('box').hidden=false;
+ try{await navigator.clipboard.writeText(txt);$('copy').textContent='הועתק'}catch(e){$('box').select();$('copy').textContent='סמני והעתיקי מהתיבה'}
+ setTimeout(()=>$('copy').textContent='העתקת סיכום לפ״ע',2500)}
+addEventListener('hashchange',go);go();
+}
+</script>
+</body>
+</html>
